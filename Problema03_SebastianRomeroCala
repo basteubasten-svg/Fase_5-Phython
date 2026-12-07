@@ -1,0 +1,114 @@
+# Nombre del estudiante: Joan Sebastian Romero Cala
+# Grupo: 2130222_964_2204
+# Programa: Ingeniería Multimedia
+# Código Fuente : Autoría propia
+
+
+# Funcion solicitar entero
+def solicitar_entero(mensaje, minimo=0):
+
+    while True:
+        try:
+            valor = int(input(mensaje))
+
+            if valor >= minimo:
+                return valor
+            else:
+                print("Error: el valor debe ser mayor o igual a", minimo)
+
+        except ValueError:
+            print("Error: debe ingresar un numero entero valido.")
+
+
+# Funcion para calcular la cantidad que se debe solicitar
+def calcular_cantidad_pedir(stock_actual, stock_minimo):
+
+    if stock_actual < stock_minimo:
+        cantidad_pedir = stock_minimo - stock_actual
+    else:
+        cantidad_pedir = 0
+
+    return cantidad_pedir
+
+
+# Matriz vacia para almacenar los articulos
+INVENTARIO = []
+
+print("========================================")
+print("       SISTEMA DE CONTROL DE INVENTARIO")
+print("========================================")
+
+
+# Solicitar la cantidad de articulos
+cantidad_articulos = solicitar_entero(
+    "Cuantos articulos desea registrar? (Minimo 5): ", 5
+)
+
+
+# Registrar los articulos ingresados por el usuario
+for i in range(cantidad_articulos):
+
+    print("\nRegistro del articulo", i + 1)
+    print("----------------------------------------")
+
+    # Asignar automaticamente el codigo segun el orden
+    codigo = "A" + str(i + 1).zfill(3)
+
+    # Solicitar nombre del articulo
+    while True:
+        nombre = input("Ingrese el nombre del articulo: ").strip()
+
+        if nombre != "":
+            break
+        else:
+            print("Error: el nombre no puede estar vacio.")
+
+    # Solicitar stock actual y stock minimo
+    stock_actual = solicitar_entero(
+        "Ingrese el stock actual: "
+    )
+
+    stock_minimo = solicitar_entero(
+        "Ingrese el stock minimo requerido: "
+    )
+
+    # Agregar los datos a la matriz
+    INVENTARIO.append([
+        codigo,
+        nombre,
+        stock_actual,
+        stock_minimo
+    ])
+
+
+# Mostrar el informe de reabastecimiento
+print("\n========================================")
+print("       INFORME DE REABASTECIMIENTO")
+print("========================================")
+
+
+# Recorrer la matriz y calcular las cantidades
+for articulo in INVENTARIO:
+
+    codigo = articulo[0]
+    nombre = articulo[1]
+    stock_actual = articulo[2]
+    stock_minimo = articulo[3]
+
+    cantidad_pedir = calcular_cantidad_pedir(
+        stock_actual, stock_minimo
+    )
+
+    print("----------------------------------------")
+    print("Codigo:", codigo)
+    print("Articulo:", nombre)
+    print("Stock actual:", stock_actual)
+    print("Stock minimo:", stock_minimo)
+    print("Cantidad que debe solicitarse:", cantidad_pedir)
+
+
+# Mostrar el total de articulos registrados
+print("----------------------------------------")
+print("Total de articulos registrados:", len(INVENTARIO))
+print("          FIN DEL INFORME")
+print("========================================")
